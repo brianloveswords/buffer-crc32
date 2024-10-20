@@ -22,16 +22,16 @@
   },
   "scripts": {
     "test": "tap tests/*.test.js --reporter classic",
-    "build": "npx unbuild@2.0.0 && npx cpy-cli index.d.ts dist --rename=index.d.cts && npx cpy-cli index.d.ts dist --rename=index.d.mts",
+    "build": "npx unbuild && npx cpy-cli index.d.ts dist --rename=index.d.cts && npx cpy-cli index.d.ts dist --rename=index.d.mts",
     "prepublishOnly": "npm run build",
     "format": "prettier --write --log-level warn \"**/*.{json,md,js}\""
   },
-  "dependencies": {},
   "devDependencies": {
-    "prettier": "^3.2.4",
-    "tap": "~11.1.5"
+    "cpy-cli": "^5.0.0",
+    "prettier": "^3.3.3",
+    "tap": "^11.1.5",
+    "unbuild": "2.0.0"
   },
-  "optionalDependencies": {},
   "engines": {
     "node": ">=8.0.0"
   },
