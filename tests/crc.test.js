@@ -111,3 +111,10 @@ test('can do unsigned in append mode', function (t) {
   t.same(crc, expected);
   t.end();
 });
+
+test('no readUInt32BE on small previous buffer', function (t) {
+  var prev = Buffer.from([0xDE, 0xAD, 0xBE]);
+  var expected = Buffer.from([0x35, 0x24, 0x41, 0xc2]);
+  t.same(crc32("abc", ), expected);
+  t.end();
+});
