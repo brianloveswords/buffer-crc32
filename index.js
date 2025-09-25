@@ -56,7 +56,7 @@ function bufferizeInt(num) {
 function _crc32(buf, previous) {
   buf = ensureBuffer(buf);
   if (Buffer.isBuffer(previous)) {
-    previous = previous.readUInt32BE(0);
+    previous = previous.length >= 4 ? previous.readUInt32BE(0) : 0;
   }
   let crc = ~~previous ^ -1;
   for (var n = 0; n < buf.length; n++) {
